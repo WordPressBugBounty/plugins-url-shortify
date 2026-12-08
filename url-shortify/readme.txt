@@ -3,8 +3,8 @@ Contributors: kaizencoders, mikeatkaizencoders
 Author URI: https://www.kaizencoders.com
 Tags: url shortener, short links, link branding, affiliate links, cloaking
 Requires at least: 5.0.0
-Tested up to: 7.1
-Stable tag: 2.7.3
+Tested up to: 7.2
+Stable tag: 2.7.4
 Requires PHP: 5.6
 License: GPL-3.0+
 License URI: http://www.gnu.org/licenses
@@ -472,11 +472,16 @@ Yes, we have added this functionality in URL Shortify PRO where you can mention 
 
 == Upgrade Notice ==
 
-= 2.7.3 =
+= 2.7.4 =
 
-* Security release. Fixes link target validation in the public shortener, limits REST API keys to URL Shortify routes, and restricts click statistics to users allowed to see them. Please update as soon as possible. Learn more in the [changelog](https://kaizencoders.com/docs/url-shortify/changelog).
+* Compatibility release. Tested with WordPress 7.2 and clears the PHP 8.5 deprecation warnings some sites were seeing. Please update to the latest version to get the best experience. Learn more in the [changelog](https://kaizencoders.com/docs/url-shortify/changelog).
 
 == Changelog ==
+
+= 2.7.4 - 2026-12-08 =
+
+* Fix: Removed the "Case statements followed by a semicolon" deprecation warnings logged on PHP 8.5.
+* Compatibility: Tested with WordPress 7.2.
 
 = 2.7.3 - 2026-11-24 =
 

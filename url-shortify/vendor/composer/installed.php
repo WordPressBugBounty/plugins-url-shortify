@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'kaizen-coders/url-shortify',
-        'pretty_version' => '2.7.3',
-        'version' => '2.7.3.0',
-        'reference' => 'ac9261048c8e7d544898afdb5f9e0fada329127d',
+        'pretty_version' => '2.7.4',
+        'version' => '2.7.4.0',
+        'reference' => 'b6c17905b2c7b0a614ec77845772c92183de77fe',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'kaizen-coders/url-shortify' => array(
-            'pretty_version' => '2.7.3',
-            'version' => '2.7.3.0',
-            'reference' => 'ac9261048c8e7d544898afdb5f9e0fada329127d',
+            'pretty_version' => '2.7.4',
+            'version' => '2.7.4.0',
+            'reference' => 'b6c17905b2c7b0a614ec77845772c92183de77fe',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

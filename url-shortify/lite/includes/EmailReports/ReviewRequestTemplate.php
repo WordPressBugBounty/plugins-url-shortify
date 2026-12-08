@@ -128,10 +128,8 @@ $company_link = '<a href="' . esc_url( $data['company_url'] ) . '" style="' . es
 		<td style="padding:22px 32px 26px;font-size:12px;line-height:1.6;color:#9ca3af;text-align:center;border-top:1px solid #f3f4f6;">
 			<?php
 			/* translators: %s: site name */
-			printf( esc_html__( 'This is a once-a-year note sent by the URL Shortify plugin on %s to its admin email address.', 'url-shortify' ), '<a href="' . esc_url( $site_url ) . '" style="color:#6b7280;">' . esc_html( $site_name ) . '</a>' );
+			printf( esc_html__( 'A once-a-year note from URL Shortify on %s. It stops once you leave a review or choose "Don\'t ask again".', 'url-shortify' ), '<a href="' . esc_url( $site_url ) . '" style="color:#6b7280;">' . esc_html( $site_name ) . '</a>' );
 			?>
-			<br>
-			<?php esc_html_e( 'It is not sent again once you have left a review or chosen "Don\'t ask again" in URL Shortify.', 'url-shortify' ); ?>
 		</td>
 	</tr>
 

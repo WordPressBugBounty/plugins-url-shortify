@@ -873,7 +873,7 @@ class Admin {
 						US()->notices->warning( $message, $is_dismisible );
 						break;
 					case 'info':
-					default;
+					default:
 						US()->notices->info( $message, $is_dismisible );
 						break;
 
