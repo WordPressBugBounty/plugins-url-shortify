@@ -1764,6 +1764,11 @@ class Links_Table extends US_List_Table {
 			if ( 'error' === $response['status'] ) {
 				$message = $response['message'];
 				US()->notices->error( $message );
+				// Without a valid nonce the request may be a forged cross-site POST, so its
+				// values must never be echoed back into the form. Show the saved data instead.
+				if ( ! wp_verify_nonce( $nonce, 'us_link_form' ) ) {
+					$form_data = $this->get_form_data( $link_id );
+				}
 			} else {
 				$save = $this->save( $form_data, $link_id );
 

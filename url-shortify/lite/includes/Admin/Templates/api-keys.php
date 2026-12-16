@@ -45,8 +45,8 @@ $permissions = Helper::get_api_permissions();
                         <?php foreach ( $api_keys as $id => $api_key ) { ?>
                             <tr class="even:bg-gray-50">
                                 <td class="relative py-4 pl-4 pr-3 text-sm sm:pl-6"><?php echo $id+1; ?></td>
-                                <td class="relative py-4 pl-4 pr-3 text-sm sm:pl-6"><?php echo $api_key['description']; ?></td>
-                                <td class="hidden px-3 py-3.5 text-sm text-gray-500 lg:table-cell"><?php echo "<code>..." . $api_key['truncated_key'] . "</code>"; ?></td>
+                                <td class="relative py-4 pl-4 pr-3 text-sm sm:pl-6"><?php echo esc_html( $api_key['description'] ); ?></td>
+                                <td class="hidden px-3 py-3.5 text-sm text-gray-500 lg:table-cell"><?php echo "<code>..." . esc_html( $api_key['truncated_key'] ) . "</code>"; ?></td>
                                 <td class="hidden px-3 py-3.5 text-sm text-gray-500 lg:table-cell">
 	                                <?php
 	                                $user = get_user_by( 'id', $api_key['user_id'] );
@@ -61,8 +61,8 @@ $permissions = Helper::get_api_permissions();
                                     echo $value;
 	                                ?>
                                 </td>
-                                <td class="hidden px-3 py-3.5 text-sm text-gray-500 lg:table-cell"><?php echo $permissions[ $api_key['permissions'] ]; ?></td>
-                                <td class="px-3 py-3.5 text-sm text-gray-500"><?php echo $api_key['last_access']; ?></td>
+                                <td class="hidden px-3 py-3.5 text-sm text-gray-500 lg:table-cell"><?php echo esc_html( Helper::get_data( $permissions, $api_key['permissions'], '' ) ); ?></td>
+                                <td class="px-3 py-3.5 text-sm text-gray-500"><?php echo esc_html( $api_key['last_access'] ); ?></td>
                                 <td class="px-3 py-3.5 text-sm text-gray-500">
 	                                <?php $delete_url = Helper::get_action_url( $api_key['id'], 'api-keys',
 		                                'delete' ); ?>

@@ -4,7 +4,7 @@ Author URI: https://www.kaizencoders.com
 Tags: url shortener, short links, link branding, affiliate links, cloaking
 Requires at least: 5.0.0
 Tested up to: 7.2
-Stable tag: 2.8.0
+Stable tag: 2.8.1
 Requires PHP: 5.6
 License: GPL-3.0+
 License URI: http://www.gnu.org/licenses
@@ -470,15 +470,26 @@ Yes, we have added this functionality in URL Shortify PRO where you can mention 
 
 17. Link default settings [Free & PRO]
 
+== Upgrade Notice ==
+
+= 2.8.1 =
+
+* Minor bug fixes and improvements. Please update to the latest version to get the best experience. Learn more in the [changelog](https://kaizencoders.com/docs/url-shortify/changelog).
+
 == Changelog ==
+
+= 2.8.1 - 2026-12-16 =
+
+* Update: Minor bug fixes and improvements.
 
 = 2.8.0 - 2026-12-15 =
 
-* Update: Minor bug fixes and improvements.
+* Security: Fixed a stored cross-site scripting issue. A user with the Author role could save a post short link slug that ran a script when an Editor or Administrator opened the Posts list. Short links are now escaped wherever they are shown, and quotes and angle brackets are removed from slugs when a link is saved. Reported through Wordfence.
 * New: Create, search and insert short links from the post editor. The block editor gets a "URL Shortify link" option in the toolbar, and the Classic Editor gets an "Insert a short link" button and a short link quicktag. Inserted links keep the short link's nofollow and sponsored settings.
-* New: Expire a link after a set number of clicks or unique clicks. **PRO**
+* New: Expire a link after a set number of clicks or unique clicks, next to the existing expiration date. The Links list and the link's statistics show progress, such as 37/100 clicks. **PRO**
 * Fix: Editing a link no longer resets its total and unique click counts.
 * Fix: An expired link with "Redirection After Expiration" turned on but no URL set now sends visitors to the home page instead of an empty address. **PRO**
+* Update: The plugin's Videos screen and the plugin page now show the new URL Shortify walkthrough videos.
 
 = 2.7.4 - 2026-12-08 =
 

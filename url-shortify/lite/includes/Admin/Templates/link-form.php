@@ -63,7 +63,7 @@ $settings = array(
                          stroke="currentColor" viewBox="0 0 24 24" class="inline-block w-4 h-4 align-middle">
                         <path d="M9 5l7 7-7 7"></path>
                     </svg>
-					<?php echo $title; ?>
+					<?php echo esc_html( $title ); ?>
                 </h1>
             </div>
             <div class="flex float-right text-center mr-2 w-1/12">
@@ -81,7 +81,7 @@ $settings = array(
             <div id="post-body-content">
                 <div class="bg-white rounded-lg shadow-md meta-box-sortables ui-sortable">
                     <form class="flex-row pt-8 mt-2 ml-5 mr-4 text-left item-center" method="post"
-                          action="<?php echo $form_action; ?>">
+                          action="<?php echo esc_url( $form_action ); ?>">
 
                         <!-- Title -->
                         <div class="flex flex-row border-b border-gray-100">
@@ -118,10 +118,10 @@ $settings = array(
 										<?php if ( empty( Helper::get_data( $form_data, 'cpt_id', '' ) ) ) { ?>
                                             <textarea id="about" rows="2" cols="53"
                                                       class="block w-2/3 transition duration-150 ease-in-out border-gray-400 form-textarea sm:text-sm sm:leading-5"
-                                                      name="form_data[url]"><?php echo Helper::get_data( $form_data, 'url', '' ); ?></textarea>
+                                                      name="form_data[url]"><?php echo esc_textarea( Helper::get_data( $form_data, 'url', '' ) ); ?></textarea>
 										<?php } else { ?>
                                             <div class="inline-flex items-center px-3 py-3 text-gray-500 bg-gray-200 border border-gray-400 rounded-md sm:text-sm">
-											<?php echo Helper::get_data( $form_data, 'url', '' ); ?>
+											<?php echo esc_html( Helper::get_data( $form_data, 'url', '' ) ); ?>
 											  <input type="hidden" name="form_data[url]"
                                                      value="<?php echo esc_url( Helper::get_data( $form_data, 'url', '' ) ); ?>"/>
 										    </div>
@@ -175,7 +175,7 @@ $settings = array(
                                             <select class="relative border border-gray-400 shadow-sm form-select"
                                                     name="form_data[redirect_type]" id="kc-us-redirection-types-options">
 												<?php foreach ( $redirection_types as $value => $option ) { ?>
-                                                    <option value="<?php echo $value; ?>"
+                                                    <option value="<?php echo esc_attr( $value ); ?>"
 														<?php
 														if ( Helper::get_data( $form_data, 'redirect_type', '' ) == $value ) {
 															echo 'selected=selected';
@@ -215,7 +215,7 @@ $settings = array(
                                             <select class="kc-us-groups relative border border-gray-400 shadow-sm form-multiselect block w-full mt-1"
                                                     name="form_data[group_ids][]" id="kc-us-groups" multiple="multiple">
 												<?php foreach ( $groups as $group_id => $name ) { ?>
-                                                    <option value="<?php echo $group_id; ?>"
+                                                    <option value="<?php echo esc_attr( $group_id ); ?>"
 														<?php
 														if ( in_array( $group_id, Helper::get_data( $form_data, 'group_ids', array() ) ) ) {
 															echo 'selected=selected';
@@ -237,7 +237,7 @@ $settings = array(
                                                 <div class="ml-3">
                                                     <h3 class="text-sm leading-5 font-medium text-green-800">
 														<?php /* translators: %s: URL to create a new group */ ?>
-													<?php echo sprintf( __( 'No Group found. <a href="%s">Create a new Group</a> and add link to group.', 'url-shortify' ), $group_url ); ?>
+													<?php echo sprintf( __( 'No Group found. <a href="%s">Create a new Group</a> and add link to group.', 'url-shortify' ), esc_url( $group_url ) ); ?>
                                                     </h3>
                                                 </div>
                                             </div>
@@ -257,17 +257,17 @@ $settings = array(
                                         <div class="flex w-2/4">
                                             <div class="pt-4 mb-2 ml-4 mr-4 mr-8">
                                                 <label for="tag-link"><span
-                                                            class="block pb-2 pr-4 ml-4 text-sm font-medium text-gray-600"><?php echo $setting['title']; ?></span></label>
+                                                            class="block pb-2 pr-4 ml-4 text-sm font-medium text-gray-600"><?php echo esc_html( $setting['title'] ); ?></span></label>
                                             </div>
                                         </div>
                                         <div class="flex">
                                             <div class="pt-3 mb-4 ml-16 mr-4">
-                                                <label for="<?php echo $key; ?>"
+                                                <label for="<?php echo esc_attr( $key ); ?>"
                                                        class="inline-flex items-center cursor-pointer ">
 												<span class="relative">
-													<input id="<?php echo $key; ?>" type="checkbox"
+													<input id="<?php echo esc_attr( $key ); ?>" type="checkbox"
                                                            class="absolute w-0 h-0 mt-6 opacity-0 kc-us-check-toggle"
-                                                           name="form_data[<?php echo $key; ?>]" value="1"
+                                                           name="form_data[<?php echo esc_attr( $key ); ?>]" value="1"
 																		  <?php
 																		  if ( Helper::get_data( $form_data, $key, 0 ) == 1 ) {
 																			  echo 'checked="checked"';
@@ -439,7 +439,7 @@ $settings = array(
                                     <div class="relative w-full h-10">
                                         <textarea id="about" rows="3"
                                                   class="block w-2/3 transition duration-150 ease-in-out border-gray-400 form-textarea sm:text-sm sm:leading-5"
-                                                  name="form_data[description]"><?php echo Helper::get_data( $form_data, 'description', '' ); ?></textarea>
+                                                  name="form_data[description]"><?php echo esc_textarea( Helper::get_data( $form_data, 'description', '' ) ); ?></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -448,10 +448,10 @@ $settings = array(
                         <!-- Save -->
                         <input type="hidden" name="submitted" value="submitted"/>
                         <input type="hidden" name="form_data[cpt_id]"
-                               value="<?php echo Helper::get_data( $form_data, 'cpt_id', '' ); ?>"/>
+                               value="<?php echo esc_attr( Helper::get_data( $form_data, 'cpt_id', '' ) ); ?>"/>
                         <p class="submit"><input type="submit" name="submit" id=""
                                                  class="px-4 py-2 ml-6 mr-2 align-middle cursor-pointer kc-us-primary-button"
-                                                 value="<?php echo $button_text; ?>"/><a href="admin.php?page=us_links"
+                                                 value="<?php echo esc_attr( $button_text ); ?>"/><a href="admin.php?page=us_links"
                                                                                          class="px-4 py-2 mx-2 my-2 text-sm font-medium leading-5 align-middle transition duration-150 ease-in-out border border-indigo-600 rounded-md cursor-pointer hover:shadow-md focus:outline-none focus:shadow-outline-indigo">
 								<?php
 								_e( 'Cancel',

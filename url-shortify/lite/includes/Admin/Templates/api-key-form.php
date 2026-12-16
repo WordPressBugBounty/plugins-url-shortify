@@ -94,7 +94,7 @@ if ( 'submitted' == $submitted && wp_verify_nonce( $nonce, 'us_add_api_key' ) ) 
     <div class="p-2">
         <div class="">
             <form class="flex-row m-4 text-left item-center" method="post"
-                  action="<?php echo $form_action; ?>">
+                  action="<?php echo esc_url( $form_action ); ?>">
 
                 <!-- Description -->
                 <div class="flex flex-row border-b border-gray-100">
@@ -196,7 +196,7 @@ if ( 'submitted' == $submitted && wp_verify_nonce( $nonce, 'us_add_api_key' ) ) 
                                     <input id=""
                                            class="block w-2/3 pl-3 pr-12 border-gray-400 shadow-sm form-input  focus:bg-gray-100 sm:text-sm sm:leading-5"
                                            placeholder="" name="form_data[key]"
-                                           value="<?php echo $key; ?>"
+                                           value="<?php echo esc_attr( $key ); ?>"
                                            size="30" maxlength="100" disabled/>
                                 </div>
                             </div>
@@ -218,7 +218,7 @@ if ( 'submitted' == $submitted && wp_verify_nonce( $nonce, 'us_add_api_key' ) ) 
                                     <input id=""
                                            class="block w-2/3 pl-3 pr-12 border-gray-400 shadow-sm form-input  focus:bg-gray-100 sm:text-sm sm:leading-5"
                                            placeholder="" name="form_data[secret]"
-                                           value="<?php echo $secret; ?>"
+                                           value="<?php echo esc_attr( $secret ); ?>"
                                            size="30" maxlength="100" disabled/>
                                 </div>
                             </div>
@@ -227,11 +227,11 @@ if ( 'submitted' == $submitted && wp_verify_nonce( $nonce, 'us_add_api_key' ) ) 
 
                     <!-- Download & Revoke Key -->
                     <div class="flex flex-row border-b border-gray-100 py-4 mt-2">
-                        <button onclick="document.location='<?php echo $download_url; ?>'" type="button"
+                        <button onclick="document.location='<?php echo esc_url( $download_url ); ?>'" type="button"
                                 class="ml-4 rounded-md bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                             Download Keys
                         </button>
-                        <button onclick="document.location='<?php echo $delete_url; ?>'" type="button"
+                        <button onclick="document.location='<?php echo esc_url( $delete_url ); ?>'" type="button"
                                 class="ml-4 rounded-md px-3 py-2 text-center text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 bg-red-600">
                             Revoke
                         </button>
