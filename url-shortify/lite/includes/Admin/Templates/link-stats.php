@@ -238,6 +238,17 @@ foreach ( (array) Helper::get_data( $data, 'country_info', [] ) as $country ) {
                         /* get_elapsed_time() returns "2 Hours ago" or "Just Now", so it supplies its own tense. */
                         echo esc_html( sprintf( __( 'Updated %s', 'url-shortify' ), $elapsed_time ) );
                     ?></span>
+
+                    <?php
+                    /**
+                     * Print extra facts about the link next to "Updated", such as a click limit.
+                     *
+                     * @param  int  $link_id
+                     *
+                     * @since 2.8.0
+                     */
+                    do_action( 'kc_us_link_stats_header_meta', (int) $data['id'] );
+                    ?>
                 </div>
             </div>
         </div>

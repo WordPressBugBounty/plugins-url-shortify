@@ -2,9 +2,9 @@
 
 $videos = [
 	[
-		'url'         => 'https://www.youtube.com/embed/VIfPOcQje4E?si=XsoA29Snycco2Oy0',
-		'title'       => 'Create Short Links',
-		'description' => 'Create your first short link',
+		'url'         => 'https://www.youtube.com/embed/dwCWSrmIexI',
+		'title'       => 'URL Shortify Walkthrough',
+		'description' => 'A complete walkthrough of URL Shortify',
 		'is_pro'      => false,
 	],
 	[

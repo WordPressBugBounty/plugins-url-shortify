@@ -4,7 +4,7 @@ Author URI: https://www.kaizencoders.com
 Tags: url shortener, short links, link branding, affiliate links, cloaking
 Requires at least: 5.0.0
 Tested up to: 7.2
-Stable tag: 2.7.4
+Stable tag: 2.8.0
 Requires PHP: 5.6
 License: GPL-3.0+
 License URI: http://www.gnu.org/licenses
@@ -25,7 +25,7 @@ Your shortened URLs can be used in publications, advertisements, blogs, forums, 
 
 URL Shortify enables you to shorten links using your own domain name (as opposed to using tinyurl.com, bit.ly, or any other link shrinking service)! In addition to creating clean links, URL Shortify tracks each hit on your URL and provides a full, detailed report of where the hit came from, the browser, os, and host. URL Shortify is a plugin for people who want to clean up their affiliate links, track clicks from emails, their links on Twitter to come from their own domain, or generally increase the reach of their website by spreading these links on forums or comments on other blogs.
 
-https://www.youtube.com/watch?v=VIfPOcQje4E
+https://www.youtube.com/watch?v=wJcn63pRPpk
 
 === 💝WHY You Need Link Shortener aka URL Shortify ===
 
@@ -470,13 +470,15 @@ Yes, we have added this functionality in URL Shortify PRO where you can mention 
 
 17. Link default settings [Free & PRO]
 
-== Upgrade Notice ==
-
-= 2.7.4 =
-
-* Compatibility release. Tested with WordPress 7.2 and clears the PHP 8.5 deprecation warnings some sites were seeing. Please update to the latest version to get the best experience. Learn more in the [changelog](https://kaizencoders.com/docs/url-shortify/changelog).
-
 == Changelog ==
+
+= 2.8.0 - 2026-12-15 =
+
+* Update: Minor bug fixes and improvements.
+* New: Create, search and insert short links from the post editor. The block editor gets a "URL Shortify link" option in the toolbar, and the Classic Editor gets an "Insert a short link" button and a short link quicktag. Inserted links keep the short link's nofollow and sponsored settings.
+* New: Expire a link after a set number of clicks or unique clicks. **PRO**
+* Fix: Editing a link no longer resets its total and unique click counts.
+* Fix: An expired link with "Redirection After Expiration" turned on but no URL set now sends visitors to the home page instead of an empty address. **PRO**
 
 = 2.7.4 - 2026-12-08 =
 

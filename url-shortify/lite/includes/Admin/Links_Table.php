@@ -574,8 +574,18 @@ class Links_Table extends US_List_Table {
 			$icons[] = "<img src='{$nofollow_icon}' height='24px' width='24px' alt='Nofollow' title='Nofollow' class='pr-2'>";
 		}
 
+		/**
+		 * Filter the meta icons shown for a link in the Links list.
+		 *
+		 * @param  array  $icons  HTML snippets.
+		 * @param  array  $item   Link row.
+		 *
+		 * @since 2.8.0
+		 */
+		$icons = apply_filters( 'kc_us_links_table_meta_icons', $icons, $item );
+
 		if ( ! empty( $icons ) ) {
-			return "<p class='inline-flex'>" . implode( ' ', $icons ) . " </p>";
+			return "<p class='inline-flex flex-wrap items-center'>" . implode( ' ', $icons ) . " </p>";
 		}
 
 		return "-";
@@ -1874,6 +1884,9 @@ class Links_Table extends US_List_Table {
 			'password'          => Helper::get_data( $results, 'password', '' ),
 			'rules'             => maybe_unserialize( Helper::get_data( $results, 'rules', '' ) ),
 			'default_domain'    => $default_domain,
+			// Read-only: lets the form show progress towards a click limit.
+			'total_clicks'      => (int) Helper::get_data( $results, 'total_clicks', 0 ),
+			'unique_clicks'     => (int) Helper::get_data( $results, 'unique_clicks', 0 ),
 		];
 
 	}

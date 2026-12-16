@@ -232,6 +232,25 @@ class Helper {
      * @sinc 1.0.0
      *
      */
+    /**
+     * Sanitize a short link slug.
+     *
+     * sanitize_text_field() strips tags but keeps quotes, so a slug such as
+     * `x" onmouseover="..."` survived it. None of these characters is valid
+     * unencoded in a URL path, so they are removed.
+     *
+     * @param  string  $slug
+     *
+     * @return string
+     *
+     * @since 2.8.0
+     */
+    public static function sanitize_slug( $slug ) {
+        $slug = sanitize_text_field( (string) $slug );
+
+        return str_replace( [ '"', "'", '<', '>', '`', '\\' ], '', $slug );
+    }
+
     public static function clean( $var ) {
         if ( is_array( $var ) ) {
             return array_map( 'self::clean', $var );
@@ -926,6 +945,11 @@ class Helper {
      *
      */
     public static function create_copy_short_link_html( $link, $id, $html = '' ) {
+        // The link carries a user-chosen slug, so it must never reach the attribute raw.
+        // esc_attr() does not double-encode, so callers that already escaped stay intact.
+        $link = esc_attr( $link );
+        $id   = esc_attr( $id );
+
         if ( ! empty( $html ) ) {
             return '<span class="kc-flex kc-us-copy-to-clipboard" data-clipboard-text="' . $link . '" id="link-' . $id . '">' . $html . '<svg class="kc-us-link-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><title>' . __( 'Copy',
                             'url-shortify' ) . '</title><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><p id="copied-text-link-' . $id . '"></p></span>';

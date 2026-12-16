@@ -392,8 +392,8 @@ class Actions {
 
 					$action = wp_create_nonce( KC_US_AJAX_SECURITY );
 
-					$html = '<span class="kc-flex kc_us_create_short_link" data-post_id="' . $post_id . '" data-us-security="' . $action . '"><svg class="kc-us-link-create-icon" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor"><title>' . __( 'Create',
-							'url-shortify' ) . '</title><path d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><p class="kc_us_loading" style="display: none;"><img height="24px" width="24px" src="' . $loading_icon_url . '" ></p></span>';
+					$html = '<span class="kc-flex kc_us_create_short_link" data-post_id="' . absint( $post_id ) . '" data-us-security="' . esc_attr( $action ) . '"><svg class="kc-us-link-create-icon" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor"><title>' . __( 'Create',
+							'url-shortify' ) . '</title><path d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><p class="kc_us_loading" style="display: none;"><img height="24px" width="24px" src="' . esc_url( $loading_icon_url ) . '" ></p></span>';
 				}
 				echo $html;
 				break;
@@ -485,7 +485,7 @@ class Actions {
                     id="kc-us-domain">
 				<?php echo Helper::prepare_domains_dropdown_options( $default_domain ); ?>
             </select>
-            <input type="text" style="width: 100px;" name="kc_us_link_data[slug]" id="" value="<?php echo $slug; ?>"/>
+            <input type="text" style="width: 100px;" name="kc_us_link_data[slug]" id="" value="<?php echo esc_attr( $slug ); ?>"/>
 			<?php wp_nonce_field( 'create_short_link', 'us_nonce', true, true ); ?>
             <p><?php _e( 'A Short URL will be created on Publish', 'url-shortify' ); ?></p>
         </div>

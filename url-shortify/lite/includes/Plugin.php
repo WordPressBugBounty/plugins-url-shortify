@@ -492,6 +492,7 @@ class Plugin {
 			'KaizenCoders\URL_Shortify\API\Init',
 			'KaizenCoders\URL_Shortify\EmailReports\Init',
 			'KaizenCoders\URL_Shortify\EmailReports\ReviewRequestEmail',
+			'KaizenCoders\URL_Shortify\Editor\ShortLinkPicker',
 			'KaizenCoders\URL_Shortify\PRO\Init',
 			'KaizenCoders\URL_Shortify\Addons\Init',
 		];

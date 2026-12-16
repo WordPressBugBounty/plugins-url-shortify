@@ -543,7 +543,7 @@ class Links extends Base_DB {
 	public function prepare_form_data( $data = [], $id = null ) {
 		$default_redirection_type = $default_nofollow = $default_sponsored = $default_parameter_forwarding = $default_track_me = 0;
 
-		$slug = Helper::get_data( $data, 'slug', '', true );
+		$slug = Helper::sanitize_slug( Helper::get_data( $data, 'slug', '', true ) );
 		if ( empty( $id ) ) {
 
 			$default_settings = US()->get_settings();
@@ -588,6 +588,21 @@ class Links extends Base_DB {
 		$pixel_ids = Helper::get_data( $data, 'tracking_pixel_ids', [] );
 		if ( ! empty( $pixel_ids ) ) {
 			$data['rules']['tracking_pixel_ids'] = $pixel_ids;
+		}
+
+		/*
+		 * Click limit (PRO, @since 2.8.0): a whole number of clicks or unique
+		 * clicks after which the link counts as expired. Zero or empty means none.
+		 */
+		if ( isset( $data['rules']['expiration'] ) && is_array( $data['rules']['expiration'] ) ) {
+			$click_limit = absint( Helper::get_data( $data, 'rules|expiration|click_limit', 0 ) );
+
+			if ( $click_limit > 0 ) {
+				$data['rules']['expiration']['click_limit']      = $click_limit;
+				$data['rules']['expiration']['click_limit_type'] = 'unique' === Helper::get_data( $data, 'rules|expiration|click_limit_type', 'total' ) ? 'unique' : 'total';
+			} else {
+				unset( $data['rules']['expiration']['click_limit'], $data['rules']['expiration']['click_limit_type'] );
+			}
 		}
 
 		$expires_at = Helper::get_data( $data, 'expires_at', null );
@@ -638,6 +653,20 @@ class Links extends Base_DB {
 			'password'          => $password,
 			'rules'             => maybe_serialize( Helper::get_data( $data, 'rules', [] ) ),
 		];
+
+		/*
+		 * The click counters belong to the redirect, not the form. Editing a link
+		 * must not write NULL over them, or every save would silently reset its
+		 * click count (and restart any click limit). Callers that really mean
+		 * to set them, such as imports, pass them explicitly.
+		 */
+		if ( ! empty( $id ) ) {
+			foreach ( [ 'total_clicks', 'unique_clicks' ] as $counter ) {
+				if ( ! isset( $data[ $counter ] ) ) {
+					unset( $form_data[ $counter ] );
+				}
+			}
+		}
 
 		$current_user_id   = get_current_user_id();
 		$current_date_time = Helper::get_current_date_time();
