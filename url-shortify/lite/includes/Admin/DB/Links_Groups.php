@@ -209,9 +209,8 @@ class Links_Groups extends Base_DB {
 			return false;
 		}
 
-		if ( ! is_array( $group_ids ) ) {
-			$group_ids = [ absint( $group_ids ) ];
-		}
+		// Cast every group id, including ids that arrive as an array.
+		$group_ids = array_values( array_filter( array_map( 'absint', (array) $group_ids ) ) );
 
 		$link_id = esc_sql( absint( $link_id ) );
 
@@ -255,12 +254,16 @@ class Links_Groups extends Base_DB {
 			return false;
 		}
 
-		if ( ! is_array( $link_ids ) ) {
-			$link_ids = [ absint( $link_ids ) ];
-		}
+		/*
+		 * Cast every id to an integer, including ids that arrive as an array.
+		 * Arrays used to skip absint(), and each element went into the DELETE
+		 * condition below as-is, allowing SQL injection.
+		 */
+		$link_ids = array_values( array_filter( array_map( 'absint', (array) $link_ids ) ) );
+		$group_ids = array_values( array_filter( array_map( 'absint', (array) $group_ids ) ) );
 
-		if ( ! is_array( $group_ids ) ) {
-			$group_ids = [ absint( $group_ids ) ];
+		if ( empty( $link_ids ) || empty( $group_ids ) ) {
+			return false;
 		}
 
 		if ( is_array( $link_ids ) && is_array( $group_ids ) ) {

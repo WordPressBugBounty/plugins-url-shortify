@@ -4,7 +4,7 @@ Author URI: https://www.kaizencoders.com
 Tags: url shortener, short links, link branding, affiliate links, cloaking
 Requires at least: 5.0.0
 Tested up to: 7.2
-Stable tag: 2.8.1
+Stable tag: 2.8.2
 Requires PHP: 5.6
 License: GPL-3.0+
 License URI: http://www.gnu.org/licenses
@@ -472,11 +472,15 @@ Yes, we have added this functionality in URL Shortify PRO where you can mention 
 
 == Upgrade Notice ==
 
-= 2.8.1 =
+= 2.8.2 =
 
 * Minor bug fixes and improvements. Please update to the latest version to get the best experience. Learn more in the [changelog](https://kaizencoders.com/docs/url-shortify/changelog).
 
 == Changelog ==
+
+= 2.8.2 - 2026-12-22 =
+
+* Update: Minor bug fixes and improvements.
 
 = 2.8.1 - 2026-12-16 =
 

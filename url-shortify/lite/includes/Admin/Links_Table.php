@@ -1426,7 +1426,7 @@ class Links_Table extends US_List_Table {
 					return;
 				}
 
-				US()->db->links->bulk_update_parameters( $link_ids, 'nofollow', 1 );
+				US()->db->links->bulk_update_parameters( $link_ids, 'sponsored', 1 );
 
 				$message = __( 'Sponsored has been added to selected links.', 'url-shortify' );
 				US()->notices->success( $message );

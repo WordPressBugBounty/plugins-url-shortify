@@ -194,12 +194,16 @@ class Links_Tags extends Base_DB {
 			return false;
 		}
 
-		if ( ! is_array( $link_ids ) ) {
-			$link_ids = [ absint( $link_ids ) ];
-		}
+		/*
+		 * Cast every id to an integer, including ids that arrive as an array.
+		 * Arrays used to skip absint(), and each element went into the DELETE
+		 * condition below as-is, allowing SQL injection.
+		 */
+		$link_ids = array_values( array_filter( array_map( 'absint', (array) $link_ids ) ) );
+		$tag_ids = array_values( array_filter( array_map( 'absint', (array) $tag_ids ) ) );
 
-		if ( ! is_array( $tag_ids ) ) {
-			$tag_ids = [ absint( $tag_ids ) ];
+		if ( empty( $link_ids ) || empty( $tag_ids ) ) {
+			return false;
 		}
 
 		if ( is_array( $link_ids ) && is_array( $tag_ids ) ) {
